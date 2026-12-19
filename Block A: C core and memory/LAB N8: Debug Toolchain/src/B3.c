@@ -11,4 +11,5 @@ int main(void){
     free(heap_variable); // Free the allocated memory
 
     *heap_variable = 8; // Assign a new value to the freed memory (undefined behavior) 
+    return 0;
 }

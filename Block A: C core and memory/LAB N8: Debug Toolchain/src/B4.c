@@ -10,4 +10,5 @@ int main(void){
 
     free(heap_variable); // Free the allocated memory
     free(heap_variable); // Double free (undefined behavior) 
+    return 0;
 }

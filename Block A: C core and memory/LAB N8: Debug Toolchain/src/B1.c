@@ -10,4 +10,5 @@ int main(void){
     }
 
     *heap_variable = UINT_MAX + 4; // Assign a value to the allocated memory
+    return 0;
 }
