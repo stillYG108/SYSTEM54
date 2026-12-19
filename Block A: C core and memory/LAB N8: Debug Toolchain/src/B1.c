@@ -1,5 +1,6 @@
 #include <stdio.h>
 #include <limits.h>
+#include <stdlib.h>
 
 int main(void){
     unsigned int *heap_variable = (unsigned int *)malloc(sizeof(unsigned int)); // Allocate memory on the heap
@@ -8,7 +9,8 @@ int main(void){
         fprintf(stderr, "Memory allocation failed\n");
         return 1; // Exit if memory allocation fails
     }
+    *(heap_variable + 4) = 42;
 
-    *heap_variable = UINT_MAX + 4; // Assign a value to the allocated memory
+    printf("%u\n", *(heap_variable + 4));
     return 0;
 }

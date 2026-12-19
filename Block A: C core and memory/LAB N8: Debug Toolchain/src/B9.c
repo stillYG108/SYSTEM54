@@ -2,20 +2,19 @@
 #include <stddef.h>
 
 int main(void) {
-    int weights[5] = {10, 20, 30, 40, 50};
-    int total = 0;
-    size_t i = 4; // Start at the last valid index of the 5-element array
+    volatile int counter = 0;
+    size_t i = 4;
 
     printf("Starting countdown loop...\n");
 
     // BUG: size_t is unsigned, so (i >= 0) is ALWAYS true.
-    // When i == 0 and decrements (i--), it wraps around to SIZE_MAX (e.g., 18446744073709551615).
+    // When i == 0 and decrements (i--), it wraps around to SIZE_MAX.
     while (i >= 0) {
-        total += weights[i]; // Will read out-of-bounds once i wraps around!
+        counter++; // Safely spins indefinitely without out-of-bounds access
         i--;
     }
 
     // Unreachable code
-    printf("Final total: %d\n", total);
+    printf("Final counter: %d\n", counter);
     return 0;
 }

@@ -1,16 +1,10 @@
 CC      = gcc
-TARGET  = app
-SRCS    = main.c utils.c
-OBJS    = $(SRCS:.c=.o)
-
-# Default configuration if none is specified
+SRCS    = B1.c B2.c B3.c B4.c B5.c B6.c B7.c B8.c B9.c
 BUILD   ?= debug
 
-# Base flags shared across all builds
 CFLAGS   = -Wall -Wextra
 LDFLAGS  =
 
-# Configuration-specific flags
 ifeq ($(BUILD), debug)
     CFLAGS  += -O0 -g
 else ifeq ($(BUILD), sanitize)
@@ -24,16 +18,12 @@ else
     $(error Unknown BUILD type: $(BUILD). Use debug, sanitize, valgrind, or release)
 endif
 
-# Build Rules
-all: $(TARGET)
+TARGETS = $(SRCS:.c=_$(BUILD))
 
-$(TARGET): $(OBJS)
-	$(CC) $(CFLAGS) $(LDFLAGS) -o $@ $^
+all: $(TARGETS)
 
-%.o: %.c
-	$(CC) $(CFLAGS) -c $< -o $@
-
-.PHONY: all clean
+%_$(BUILD): src/%.c
+	$(CC) $(CFLAGS) $(LDFLAGS) -o $@ $<
 
 clean:
-	rm -f $(OBJS) $(TARGET)
+	rm -f *_debug *_sanitize *_valgrind *_release
