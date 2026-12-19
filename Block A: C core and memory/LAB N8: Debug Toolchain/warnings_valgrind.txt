@@ -1,0 +1,32 @@
+src/B3.c: In function ‘main’:
+src/B3.c:12:10: warning: passing argument 1 of ‘free’ discards ‘volatile’ qualifier from pointer target type [-Wdiscarded-qualifiers]
+   12 |     free(heap_variable); // Free the allocated memory
+      |          ^~~~~~~~~~~~~
+In file included from src/B3.c:2:
+/usr/include/stdlib.h:687:25: note: expected ‘void *’ but argument is of type ‘volatile int *’
+  687 | extern void free (void *__ptr) __THROW;
+      |                   ~~~~~~^~~~~
+src/B3.c:14:20: warning: pointer ‘heap_variable’ used after ‘free’ [-Wuse-after-free]
+   14 |     *heap_variable = 8; // Assign a new value to the freed memory (undefined behavior)
+      |     ~~~~~~~~~~~~~~~^~~
+src/B3.c:12:5: note: call to ‘free’ here
+   12 |     free(heap_variable); // Free the allocated memory
+      |     ^~~~~~~~~~~~~~~~~~~
+src/B4.c: In function ‘main’:
+src/B4.c:13:5: warning: pointer ‘heap_variable’ used after ‘free’ [-Wuse-after-free]
+   13 |     free(heap_variable); // Double free (undefined behavior)
+      |     ^~~~~~~~~~~~~~~~~~~
+src/B4.c:12:5: note: call to ‘free’ here
+   12 |     free(heap_variable); // Free the allocated memory
+      |     ^~~~~~~~~~~~~~~~~~~
+src/B6.c: In function ‘main’:
+src/B6.c:6:7: warning: ‘x’ is used uninitialized [-Wuninitialized]
+    6 |     if(x>108) { /*(Uninitialized read affecting a branch)*/
+      |       ^
+src/B6.c:4:9: note: ‘x’ was declared here
+    4 |     int x;
+      |         ^
+src/B9.c: In function ‘main’:
+src/B9.c:12:14: warning: comparison of unsigned expression in ‘>= 0’ is always true [-Wtype-limits]
+   12 |     while (i >= 0) {
+      |              ^~
